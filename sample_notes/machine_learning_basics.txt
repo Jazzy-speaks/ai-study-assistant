@@ -1,0 +1,56 @@
+Machine Learning Basics - Sample Study Notes
+
+Sample notes included with the AI Study Assistant demo. Replace them with
+your own course notes in .txt, .md or .pdf format.
+
+Training, Validation and Test Sets
+
+A dataset is normally split into three parts. The training set is used to fit
+the model. The validation set is used to tune choices such as hyperparameters
+and to check progress during development. The test set is kept aside and used
+only at the end to estimate how the model performs on unseen data. If you
+repeatedly tune on the test set, it stops being an honest measure.
+
+What is Overfitting?
+
+Overfitting happens when a model memorises the training data, including its
+noise, instead of learning the general pattern. An overfitted model scores
+very well on training data but poorly on new, unseen data. Common defences
+against overfitting are collecting more data, using a simpler model, applying
+regularisation, using cross-validation, and stopping training early.
+Underfitting is the opposite problem: the model is too simple to capture the
+pattern, so it performs poorly even on the training data.
+
+Bias and Variance
+
+Bias is error from overly simple assumptions; high bias leads to underfitting.
+Variance is error from being too sensitive to small changes in the training
+data; high variance leads to overfitting. Good models balance bias and
+variance so that total error on unseen data is as low as possible.
+
+Evaluation Metrics for Classification
+
+Accuracy is the fraction of correct predictions, but it can mislead when
+classes are imbalanced. Precision asks: of the items predicted positive, how
+many really are positive? Recall asks: of the truly positive items, how many
+did the model find? The F1 score is the harmonic mean of precision and
+recall. For detection and ranking tasks, mean Average Precision (mAP)
+summarises precision across recall levels.
+
+What is TF-IDF?
+
+TF-IDF stands for Term Frequency - Inverse Document Frequency. It scores how
+important a word is in one document compared with a whole collection. A word
+that appears often in one document but rarely in the others gets a high
+TF-IDF score, while a word that appears everywhere gets a low score. TF-IDF
+vectors can be compared with cosine similarity, which is how simple search
+and document question-answering systems rank passages by relevance.
+
+Gradient Descent
+
+Gradient descent is an optimisation algorithm used to train many machine
+learning models. It computes the gradient of the loss function, which points
+in the direction of steepest increase, and then moves the model parameters a
+small step in the opposite direction. The step size is controlled by the
+learning rate: too large can overshoot the minimum, too small makes training
+very slow.

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Study Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>AI Study Assistant</h1>
+    <p class="subtitle">
+      Ask a question and get the most relevant passages from your study notes,
+      with source citations. Indexed: {{ document_count }} document(s),
+      {{ chunk_count }} chunks.
+    </p>
+
+    <form method="post" action="/ask" class="search-form">
+      <input type="text" name="question" value="{{ question }}"
+             placeholder="e.g. What is overfitting in machine learning?" autofocus>
+      <button type="submit">Ask</button>
+    </form>
+
+    {% if results is not none %}
+      {% if results %}
+        <section class="results">
+          {% for result in results %}
+            <article class="card">
+              <header>
+                <span class="badge">{{ result.similarity_percent }}% similarity</span>
+                <span class="source">Source: {{ result.chunk.citation }}</span>
+              </header>
+              <p>{{ result.chunk.text }}</p>
+            </article>
+          {% endfor %}
+          <p class="note">Passages are quoted from your documents. Similarity is a
+             TF-IDF cosine score, not a correctness probability.</p>
+        </section>
+      {% else %}
+        <p class="empty">No matching passage found. Try keywords from your notes.</p>
+      {% endif %}
+    {% endif %}
+  </main>
+</body>
+</html>
